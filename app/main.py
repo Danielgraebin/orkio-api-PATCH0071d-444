@@ -157,7 +157,11 @@ def db_ok() -> bool:
     if ENGINE is None:
         return False
     try:
-
+        with ENGINE.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return True
+    except Exception:
+        return False
 
 app = FastAPI(title="Orkio API", version=APP_VERSION)
 
